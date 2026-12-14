@@ -19,6 +19,10 @@ main{padding:22px 0 70px}.toolbar{display:flex;justify-content:space-between;ali
 footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:52px}}
 @media(max-width:540px){.wrap{width:min(100% - 26px,1120px)}nav{height:62px}.brand{font-size:16px}.pill{display:none}.hero{padding:43px 0 24px}h1{letter-spacing:-1px}.sub{font-size:14px}.stats{gap:15px}.grid{grid-template-columns:1fr;gap:11px}.card{min-height:160px;padding:16px}.sectionhead p{display:none}}
+
+.resource-intro{color:var(--muted);font-size:13px;max-width:780px;margin:-4px 0 18px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.resource-card{background:linear-gradient(145deg,#17243a,#11182b);border:1px solid var(--line);border-radius:16px;padding:17px;display:flex;flex-direction:column;min-height:180px}.resource-card h3{margin:0;font-size:15px}.resource-card p{color:var(--muted);font-size:12px;margin:9px 0 13px;flex:1}.resource-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.resource-tag{font-size:10px;border:1px solid #55d6be55;color:#a8eadd;background:#55d6be0d;border-radius:999px;padding:3px 7px}.resource-tag.caution{border-color:#d6ad6555;color:#e8c98c;background:#d6ad650d}.resource-link{font-size:12px;color:#c8d0ff}.resource-label{font-size:10px;color:var(--accent2);margin-bottom:5px}.resource-note{margin-top:16px;padding:13px 15px;border-radius:13px;background:#d6ad650d;border:1px solid #d6ad6544;color:var(--muted);font-size:12px}
+@media(max-width:800px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.resource-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -34,6 +38,10 @@ footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);fon
 <main>
 <div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-cat="全部">全部</button><button class="filter" data-cat="AI对话">AI 对话</button><button class="filter" data-cat="编程开发">编程开发</button><button class="filter" data-cat="图像创作">图像创作</button><button class="filter" data-cat="办公效率">办公效率</button><button class="filter" data-cat="搜索研究">搜索研究</button><button class="filter" data-cat="收藏">★ 我的收藏</button></div><span class="sort">点击卡片可访问官方服务 ↗</span></div>
 <div class="grid" id="grid" aria-live="polite"></div>
+<section id="free-models"><div class="sectionhead"><h2>免费模型资源</h2><p>先从零预算开始 · 2026-12-14 初步整理</p></div>
+<p class="resource-intro">优先收录可自行注册体验的官方入口。网页聊天可以直接打开使用；API 资源通常需要你自己注册并创建密钥。本站不出售账号、不共享密钥，也不承诺免费额度永久不变。</p>
+<div class="resource-grid" id="resourceGrid"></div>
+<div class="resource-note"><b>重要：</b>免费 API 通常有速率、每日请求量或模型范围限制。注册前请查看官方定价、地区支持和数据使用政策；不要把 API Key 粘贴到公开网页、聊天截图或陌生人的代码里。</div></section>
 <div class="notice"><b>使用提醒：</b>本站是 AI 工具导航，不提供模型 API、中转代理或账号服务。第三方服务的价格、地区可用性及隐私政策以其官方网站为准。请勿在不可信网站输入密码或 API Key。</div>
 <section id="about"><div class="sectionhead"><h2>关于 AI中转站</h2><p>简单、清晰、实用</p></div><p style="color:var(--muted);font-size:13px;max-width:760px">这里汇集常见的 AI 产品官方入口，方便你快速发现和比较工具。本站为独立导航页面，与所列服务商没有隶属或背书关系。建议使用前阅读各平台的服务条款与隐私说明。</p></section>
 </main>
@@ -54,6 +62,24 @@ const tools=[
 {name:"Notion",cat:"办公效率",icon:"▤",tag:"笔记与知识管理",desc:"组织文档、任务和团队知识，也可探索 AI 功能。",url:"https://www.notion.so/",color:"#d4d8e5",keys:"笔记 文档 管理"},
 {name:"Perplexity",cat:"搜索研究",icon:"⌕",tag:"AI 搜索与研究",desc:"结合网页来源进行检索与整理，适合快速了解主题。",url:"https://www.perplexity.ai/",color:"#70d7c7",keys:"搜索 研究 引用"}
 ];
+
+const freeResources=[
+{n:"Google AI Studio",type:"免费 API / 模型试用",desc:"通过官方 AI Studio 体验 Gemini 模型，并申请 API Key。免费层按模型和账号设有速率与用量限制。",url:"https://aistudio.google.com/",tags:["需注册","API Key","额度有限"]},
+{n:"GroqCloud",type:"免费 API / 高速推理",desc:"提供多种开源模型的托管推理 API。免费开发额度受模型、速率和每日上限约束。",url:"https://console.groq.com/",tags:["需注册","API Key","限速"]},
+{n:"OpenRouter",type:"免费模型路由 API",desc:"模型目录中有标记为 :free 的模型，可按平台规则试用；免费模型供应与额度会变化。",url:"https://openrouter.ai/models?pricing=free",tags:["需注册","API Key","免费模型有限"]},
+{n:"SambaNova Cloud",type:"免费 API 额度",desc:"提供托管开源模型的云端推理体验。免费额度、付款方式要求和可用模型以账户页面为准。",url:"https://cloud.sambanova.ai/",tags:["需注册","API Key","额度有限"]},
+{n:"Cloudflare Workers AI",type:"开发者免费额度",desc:"可调用目录中的多种模型，免费用量按 Cloudflare 的计算单位计量，适合开发者试验。",url:"https://developers.cloudflare.com/workers-ai/",tags:["需注册","开发配置","每日额度"],caution:true},
+{n:"NVIDIA NIM",type:"开发者模型目录",desc:"在 NVIDIA 开发者平台探索托管模型和 API。试用额度、模型访问及速率限制以官方控制台为准。",url:"https://build.nvidia.com/",tags:["需注册","API Key","限制以官网为准"]},
+{n:"ChatGPT 免费版",type:"免费网页模型",desc:"直接通过网页使用 ChatGPT 的免费方案；部分高级功能和使用量有上限。",url:"https://chatgpt.com/",tags:["网页直接用","无需 API Key","有使用限制"]},
+{n:"Gemini 免费版",type:"免费网页模型",desc:"Google Gemini 网页端可免费体验；模型和功能可用量会随地区与方案变化。",url:"https://gemini.google.com/",tags:["网页直接用","需登录","有使用限制"]},
+{n:"通义千问",type:"免费网页模型",desc:"通过通义官方网页体验中文对话、写作与问答功能，具体可用能力以页面为准。",url:"https://www.tongyi.com/",tags:["网页直接用","需登录","以官网为准"]},
+{n:"DeepSeek",type:"免费网页模型",desc:"官方网页提供 AI 对话入口；网页服务与开发者 API 是不同产品，API 不应默认视为免费。",url:"https://chat.deepseek.com/",tags:["网页直接用","需登录","网页/API分开"]},
+{n:"Hugging Face 模型库",type:"开源模型 / 模型发现",desc:"查找、阅读模型卡片和许可证，部分模型可在线体验；托管推理可能收费或受限。",url:"https://huggingface.co/models",tags:["开源模型目录","许可各异","推理不保证免费"],caution:true},
+{n:"Ollama",type:"本地运行开源模型",desc:"可在自有电脑上下载并运行支持的开源模型；需要兼容设备和本地算力，不是云端免费 API。",url:"https://ollama.com/library",tags:["本地运行","需设备资源","不是云 API"],caution:true}
+];
+function renderResources(){const root=document.querySelector("#resourceGrid");root.innerHTML=freeResources.map(x=>'<article class="resource-card"><div class="resource-label">'+x.type+'</div><h3>'+x.n+'</h3><p>'+x.desc+'</p><div class="resource-meta">'+x.tags.map(t=>'<span class="resource-tag '+(x.caution?'caution':'')+'">'+t+'</span>').join('')+'</div><div style="margin-top:13px"><a class="resource-link" href="'+x.url+'" target="_blank" rel="noopener noreferrer">官方入口 ↗</a></div></article>').join('')}
+renderResources();
+
 const grid=document.querySelector("#grid"),search=document.querySelector("#search"),filters=document.querySelector("#filters");let category="全部";let favorites=JSON.parse(localStorage.getItem("ai-hub-favorites")||"[]");
 function render(){const q=search.value.trim().toLowerCase();const list=tools.filter(t=>(category==="全部"|| (category==="收藏"?favorites.includes(t.name):t.cat===category))&&(!q||(t.name+" "+t.cat+" "+t.tag+" "+t.desc+" "+t.keys).toLowerCase().includes(q)));document.querySelector("#total").textContent=tools.length;grid.innerHTML=list.length?list.map(t=>'<article class="card"><div class="cardtop"><div class="appicon" style="color:'+t.color+'">'+t.icon+'</div><div><h3>'+t.name+'</h3><div class="tagline">'+t.tag+'</div></div></div><p class="desc">'+t.desc+'</p><div class="cardfoot"><a class="visit" href="'+t.url+'" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a><button class="fav '+(favorites.includes(t.name)?"on":"")+'" data-fav="'+t.name+'" aria-label="收藏 '+t.name+'" title="收藏">★</button></div></article>').join(""):'<div class="empty">没有找到匹配的工具，试试其他关键词吧。</div>';grid.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.fav;favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];localStorage.setItem("ai-hub-favorites",JSON.stringify(favorites));render()}))}
 filters.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});search.addEventListener("input",render);document.querySelector("#year").textContent=new Date().getFullYear();render();
