@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101426">
+<meta name="description" content="AI中转站 - 精选 AI 对话、编程、图像、办公与效率工具导航。">
+<title>AI中转站 · 发现好用的 AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131a2e;--panel2:#19223a;--text:#edf2ff;--muted:#9aa8c7;--line:#293552;--accent:#8b9cff;--accent2:#55d6be;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#26346b66,transparent 38%),radial-gradient(ellipse at 90% 15%,#155c5b44,transparent 32%),var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.3px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#8b9cff,#55d6be);display:grid;place-items:center;color:#0b1020;font-weight:900}.navright{display:flex;gap:10px;align-items:center}.pill,.ghost{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);background:#ffffff08;font-size:13px}
+.hero{padding:68px 0 34px;text-align:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #8b9cff55;background:#8b9cff13;color:#c5ceff;border-radius:999px;padding:6px 12px;font-size:12px}.dot{width:7px;height:7px;background:var(--accent2);border-radius:50%;box-shadow:0 0 12px var(--accent2)}h1{font-size:clamp(34px,6vw,58px);line-height:1.13;margin:20px 0 14px;letter-spacing:-1.8px}.grad{background:linear-gradient(90deg,#aebaff,#67e4d1);-webkit-background-clip:text;background-clip:text;color:transparent}.sub{color:var(--muted);font-size:16px;max-width:620px;margin:0 auto 26px}.searchbox{max-width:590px;margin:auto;position:relative}.searchbox input{width:100%;border:1px solid #53618a;background:#111a30dd;color:var(--text);border-radius:16px;padding:16px 18px 16px 48px;outline:none;box-shadow:var(--shadow)}.searchbox input:focus{border-color:var(--accent)}.searchicon{position:absolute;left:17px;top:14px;color:var(--muted);font-size:20px}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:22px;color:var(--muted);font-size:12px}.stats b{color:var(--text);font-size:14px;margin-right:4px}
+main{padding:22px 0 70px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:12px 0 20px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:#ffffff08;color:var(--muted);padding:8px 13px;border-radius:999px;cursor:pointer;font-size:13px}.filter.active,.filter:hover{background:#8b9cff20;color:#dce1ff;border-color:#8b9cff88}.sort{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{position:relative;background:linear-gradient(145deg,#19233b,#11182b);border:1px solid var(--line);border-radius:18px;padding:19px;min-height:188px;transition:.2s;display:flex;flex-direction:column}.card:hover{transform:translateY(-3px);border-color:#788bdb;box-shadow:var(--shadow)}.cardtop{display:flex;align-items:center;gap:12px;margin-bottom:12px}.appicon{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;font-size:19px;font-weight:800;background:#ffffff12;border:1px solid #ffffff14}.card h3{margin:0;font-size:16px}.tagline{font-size:11px;color:var(--accent2);margin-top:2px}.desc{color:var(--muted);font-size:13px;margin:0 0 16px;flex:1}.cardfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.visit{font-size:12px;color:#c8d0ff}.visit span{margin-left:4px}.fav{border:0;background:transparent;color:#73809e;font-size:20px;cursor:pointer;padding:0 4px}.fav.on{color:#ffd477}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:45px 10px;border:1px dashed var(--line);border-radius:18px}
+.notice{margin-top:28px;padding:16px 18px;border:1px solid #55d6be44;background:#55d6be0b;border-radius:15px;color:var(--muted);font-size:12px}.notice b{color:#b8f5e9}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:38px 0 16px}.sectionhead h2{margin:0;font-size:21px}.sectionhead p{margin:0;color:var(--muted);font-size:12px}
+footer{border-top:1px solid #ffffff12;padding:25px 0 35px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:52px}}
+@media(max-width:540px){.wrap{width:min(100% - 26px,1120px)}nav{height:62px}.brand{font-size:16px}.pill{display:none}.hero{padding:43px 0 24px}h1{letter-spacing:-1px}.sub{font-size:14px}.stats{gap:15px}.grid{grid-template-columns:1fr;gap:11px}.card{min-height:160px;padding:16px}.sectionhead p{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#"><span class="logo">AI</span><span>AI中转站</span></a><div class="navright"><span class="pill">精选工具 · 持续更新</span><a class="ghost" href="#about">关于本站</a></div></nav>
+<header class="hero">
+<div class="eyebrow"><span class="dot"></span> 一个入口，探索 AI 的更多可能</div>
+<h1>发现好用的 <span class="grad">AI 工具</span></h1>
+<p class="sub">从智能对话到代码开发，从图像创作到日常办公。精选实用 AI 服务，帮你更快找到合适的工具。</p>
+<div class="searchbox"><span class="searchicon">⌕</span><input id="search" type="search" placeholder="搜索工具名称、用途或关键词…" autocomplete="off"></div>
+<div class="stats"><span><b id="total">12</b>精选工具</span><span><b>5</b>个分类</span><span><b>免费入口</b>优先收录</span></div>
+</header>
+<main>
+<div class="toolbar"><div class="filters" id="filters"><button class="filter active" data-cat="全部">全部</button><button class="filter" data-cat="AI对话">AI 对话</button><button class="filter" data-cat="编程开发">编程开发</button><button class="filter" data-cat="图像创作">图像创作</button><button class="filter" data-cat="办公效率">办公效率</button><button class="filter" data-cat="搜索研究">搜索研究</button><button class="filter" data-cat="收藏">★ 我的收藏</button></div><span class="sort">点击卡片可访问官方服务 ↗</span></div>
+<div class="grid" id="grid" aria-live="polite"></div>
+<div class="notice"><b>使用提醒：</b>本站是 AI 工具导航，不提供模型 API、中转代理或账号服务。第三方服务的价格、地区可用性及隐私政策以其官方网站为准。请勿在不可信网站输入密码或 API Key。</div>
+<section id="about"><div class="sectionhead"><h2>关于 AI中转站</h2><p>简单、清晰、实用</p></div><p style="color:var(--muted);font-size:13px;max-width:760px">这里汇集常见的 AI 产品官方入口，方便你快速发现和比较工具。本站为独立导航页面，与所列服务商没有隶属或背书关系。建议使用前阅读各平台的服务条款与隐私说明。</p></section>
+</main>
+<footer><span>© <span id="year"></span> AI中转站 · 用好工具，把想法变成现实。</span><span>由 GitHub Pages 提供静态页面托管</span></footer>
+</div>
+<script>
+const tools=[
+{name:"ChatGPT",cat:"AI对话",icon:"✳",tag:"通用 AI 助手",desc:"写作、问答、学习、头脑风暴与多种任务协作。",url:"https://chatgpt.com/",color:"#8c9cff",keys:"openai 对话 写作"},
+{name:"Claude",cat:"AI对话",icon:"✺",tag:"长文本与思考",desc:"适合长文阅读、内容创作、分析与复杂问题讨论。",url:"https://claude.ai/",color:"#d5a77d",keys:"anthropic 对话 长文"},
+{name:"Gemini",cat:"AI对话",icon:"✦",tag:"Google AI 助手",desc:"Google 的 AI 助手，可用于问答、写作和创意探索。",url:"https://gemini.google.com/",color:"#8ab4f8",keys:"google 对话"},
+{name:"通义千问",cat:"AI对话",icon:"通",tag:"中文 AI 助手",desc:"阿里云推出的 AI 助手，支持中文问答与内容创作。",url:"https://www.tongyi.com/",color:"#7cb9ff",keys:"阿里 中文"},
+{name:"GitHub",cat:"编程开发",icon:"⌘",tag:"代码托管与协作",desc:"托管代码仓库、管理项目，并与开发者协作。",url:"https://github.com/",color:"#c4cce0",keys:"代码 仓库 开发"},
+{name:"GitHub Codespaces",cat:"编程开发",icon:"⌁",tag:"云端开发环境",desc:"在云端启动开发环境，通过浏览器编写和运行代码。",url:"https://github.com/features/codespaces",color:"#93a7ff",keys:"在线 IDE 编程"},
+{name:"CodePen",cat:"编程开发",icon:"⌘",tag:"前端代码实验室",desc:"在线编写和预览 HTML、CSS 与 JavaScript。",url:"https://codepen.io/",color:"#a8c7fa",keys:"网页 前端 HTML"},
+{name:"即梦 AI",cat:"图像创作",icon:"✧",tag:"AI 图像与视频",desc:"探索 AI 图片和视频创作能力。",url:"https://jimeng.jianying.com/",color:"#e6a8ce",keys:"图片 视频 创作"},
+{name:"Adobe Firefly",cat:"图像创作",icon:"✷",tag:"创意生成工具",desc:"Adobe 的生成式 AI 创意工具与视觉工作流。",url:"https://firefly.adobe.com/",color:"#f2b36f",keys:"图片 设计 adobe"},
+{name:"Canva",cat:"图像创作",icon:"◉",tag:"在线设计",desc:"制作演示文稿、海报、社交媒体图片等视觉内容。",url:"https://www.canva.com/",color:"#7edbd1",keys:"设计 海报 图片"},
+{name:"Notion",cat:"办公效率",icon:"▤",tag:"笔记与知识管理",desc:"组织文档、任务和团队知识，也可探索 AI 功能。",url:"https://www.notion.so/",color:"#d4d8e5",keys:"笔记 文档 管理"},
+{name:"Perplexity",cat:"搜索研究",icon:"⌕",tag:"AI 搜索与研究",desc:"结合网页来源进行检索与整理，适合快速了解主题。",url:"https://www.perplexity.ai/",color:"#70d7c7",keys:"搜索 研究 引用"}
+];
+const grid=document.querySelector("#grid"),search=document.querySelector("#search"),filters=document.querySelector("#filters");let category="全部";let favorites=JSON.parse(localStorage.getItem("ai-hub-favorites")||"[]");
+function render(){const q=search.value.trim().toLowerCase();const list=tools.filter(t=>(category==="全部"|| (category==="收藏"?favorites.includes(t.name):t.cat===category))&&(!q||(t.name+" "+t.cat+" "+t.tag+" "+t.desc+" "+t.keys).toLowerCase().includes(q)));document.querySelector("#total").textContent=tools.length;grid.innerHTML=list.length?list.map(t=>'<article class="card"><div class="cardtop"><div class="appicon" style="color:'+t.color+'">'+t.icon+'</div><div><h3>'+t.name+'</h3><div class="tagline">'+t.tag+'</div></div></div><p class="desc">'+t.desc+'</p><div class="cardfoot"><a class="visit" href="'+t.url+'" target="_blank" rel="noopener noreferrer">访问官方网站 <span>↗</span></a><button class="fav '+(favorites.includes(t.name)?"on":"")+'" data-fav="'+t.name+'" aria-label="收藏 '+t.name+'" title="收藏">★</button></div></article>').join(""):'<div class="empty">没有找到匹配的工具，试试其他关键词吧。</div>';grid.querySelectorAll("[data-fav]").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.fav;favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];localStorage.setItem("ai-hub-favorites",JSON.stringify(favorites));render()}))}
+filters.addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;category=b.dataset.cat;filters.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()});search.addEventListener("input",render);document.querySelector("#year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
